@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 const response = (body: string, status: number, headers: Record<string,string>={}) =>
-  new Response(body,{status,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store",...headers}});
+  new Response(status===204||status===205||status===304?null:body,{status,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store",...headers}});
 Deno.serve(async(req:Request)=>{
   const origin=req.headers.get("origin")??"";
   const allowed=(Deno.env.get("ALLOWED_ORIGINS")??"").split(",").map(x=>x.trim()).filter(Boolean);
